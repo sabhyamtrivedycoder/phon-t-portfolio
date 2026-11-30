@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --paper: #fbf9f4;
+    --paper-card: #f5f1e8;
+    --ink: #1e1d1a;
+    --ink-muted: #67635a;
+    --ink-line: #d8d1c3;
+    --sage: #587b69;
+    --sage-soft: rgba(88, 123, 105, 0.12);
+    --terracotta: #b96a52;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+
+  body {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    background-image: radial-gradient(rgba(30, 29, 26, 0.045) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+}
+
+.font-serif-display {
+  font-family: "Instrument Serif", Georgia, serif;
+}
+
+.font-hand {
+  font-family: "Caveat", cursive, sans-serif;
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* Hand-drawn organic ink borders (subtle sketchbook curves) */
+.sketch-box {
+  border: 1.5px solid #2b2924;
+  border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+  box-shadow: 3px 4px 0px rgba(30, 29, 26, 0.08);
+}
+
+.sketch-box-soft {
+  border: 1.5px solid #cbc3b4;
+  border-radius: 18px 240px 16px 230px / 230px 16px 240px 18px;
+  box-shadow: 2px 3px 0px rgba(30, 29, 26, 0.05);
+}
+
+.sketch-pill {
+  border: 1.5px solid #2b2924;
+  border-radius: 220px 30px 200px 35px / 35px 200px 30px 220px;
+}
+
+.sketch-avatar-ring {
+  border: 2px solid #2b2924;
+  border-radius: 53% 47% 48% 52% / 46% 52% 48% 54%;
+}
