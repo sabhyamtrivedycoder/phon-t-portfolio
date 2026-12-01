@@ -18,6 +18,8 @@ const REPO_ICONS: Record<string, React.FC<{ className?: string }>> = {
   Catfish: Sparkles,
 };
 
+const EXCLUDED_REPOS = new Set(['phon-t.github.io']);
+
 export const ProjectsSection: React.FC = () => {
   const [repos, setRepos] = useState<GitHubRepo[]>(INITIAL_REPOS);
   const [activeFilter, setActiveFilter] = useState<'all' | 'Rust' | 'Python' | 'TypeScript'>('all');
@@ -28,7 +30,9 @@ export const ProjectsSection: React.FC = () => {
       .then((res) => (res.ok ? res.json() : null))
       .then((data: GitHubRepo[] | null) => {
         if (!active || !Array.isArray(data)) return;
-        const originals = data.filter((r) => !r.fork);
+        const originals = data.filter(
+          (r) => !r.fork && !EXCLUDED_REPOS.has(r.name.toLowerCase()),
+        );
         if (originals.length > 0) {
           setRepos(originals);
         }
