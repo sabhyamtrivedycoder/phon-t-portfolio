@@ -1,22 +1,12 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Check, Copy, GitBranch, MessageSquare } from 'lucide-react';
+import { ArrowUpRight, GitBranch } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
+import { SamosaPresence } from '../hooks/useSamosaPresence';
+import { DiscordPresenceBadge } from './DiscordPresenceBadge';
 import { SketchCompanionPet, SketchCurvedArrow, SketchUnderline } from './HandDrawnDoodles';
 
-export const Hero: React.FC = () => {
-  const [copiedDiscord, setCopiedDiscord] = useState(false);
-
-  const copyDiscord = async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.discordHandle);
-      setCopiedDiscord(true);
-      setTimeout(() => setCopiedDiscord(false), 2000);
-    } catch {
-      setCopiedDiscord(false);
-    }
-  };
-
+export const Hero: React.FC<{ presence: SamosaPresence }> = ({ presence }) => {
   return (
     <section id="top" className="pt-16 pb-12 sm:pt-24 sm:pb-16">
       <div className="max-w-4xl mx-auto px-6">
@@ -52,7 +42,7 @@ export const Hero: React.FC = () => {
               {PROFILE.bio}
             </p>
 
-            {/* Clean Uncluttered Action Pills */}
+            {/* Clean Uncluttered Action Pills + Live Discord Presence Dot */}
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href={PROFILE.githubUrl}
@@ -65,19 +55,7 @@ export const Hero: React.FC = () => {
                 <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />
               </a>
 
-              <button
-                type="button"
-                onClick={copyDiscord}
-                className="sketch-box-soft px-4 py-2.5 bg-[#f5f1e8] text-[#1e1d1a] text-sm font-medium inline-flex items-center gap-2 hover:bg-[#ebe5d8] transition-colors cursor-pointer"
-              >
-                <MessageSquare className="w-4 h-4 text-[#587b69]" />
-                <span>{copiedDiscord ? 'Copied pho.t' : `Discord: ${PROFILE.discordHandle}`}</span>
-                {copiedDiscord ? (
-                  <Check className="w-3.5 h-3.5 text-[#587b69]" />
-                ) : (
-                  <Copy className="w-3.5 h-3.5 text-[#67635a]" />
-                )}
-              </button>
+              <DiscordPresenceBadge presence={presence} />
             </div>
           </motion.div>
 

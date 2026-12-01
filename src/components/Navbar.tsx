@@ -1,21 +1,11 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { Check, Copy, GitBranch } from 'lucide-react';
+import { GitBranch } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
+import { SamosaPresence } from '../hooks/useSamosaPresence';
+import { DiscordPresenceBadge } from './DiscordPresenceBadge';
 
-export const Navbar: React.FC = () => {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopyDiscord = async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.discordHandle);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      setCopied(false);
-    }
-  };
-
+export const Navbar: React.FC<{ presence: SamosaPresence }> = ({ presence }) => {
   return (
     <motion.header
       initial={{ opacity: 0, y: -10 }}
@@ -46,15 +36,7 @@ export const Navbar: React.FC = () => {
         </nav>
 
         <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={handleCopyDiscord}
-            className="sketch-pill px-3 py-1.5 text-xs font-mono-code text-[#1e1d1a] bg-[#f5f1e8] hover:bg-[#ebe5d8] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
-            title="Copy Discord handle pho.t"
-          >
-            {copied ? <Check className="w-3.5 h-3.5 text-[#587b69]" /> : <Copy className="w-3.5 h-3.5 text-[#67635a]" />}
-            <span>{copied ? 'Copied' : `dc: ${PROFILE.discordHandle}`}</span>
-          </button>
+          <DiscordPresenceBadge presence={presence} compact />
 
           <a
             href={PROFILE.githubUrl}

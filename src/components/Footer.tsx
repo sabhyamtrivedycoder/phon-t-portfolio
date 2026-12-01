@@ -1,21 +1,11 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Check, Copy, GitBranch, MessageSquare } from 'lucide-react';
+import { ArrowUpRight, GitBranch } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
+import { SamosaPresence } from '../hooks/useSamosaPresence';
+import { DiscordPresenceBadge } from './DiscordPresenceBadge';
 
-export const Footer: React.FC = () => {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.discordHandle);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      setCopied(false);
-    }
-  };
-
+export const Footer: React.FC<{ presence: SamosaPresence }> = ({ presence }) => {
   return (
     <footer id="connect" className="pt-10 pb-16">
       <div className="max-w-4xl mx-auto px-6">
@@ -48,15 +38,7 @@ export const Footer: React.FC = () => {
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
 
-            <button
-              type="button"
-              onClick={handleCopy}
-              className="sketch-pill px-4 py-2 bg-[#fbf9f4] text-[#1e1d1a] text-xs font-mono-code inline-flex items-center gap-1.5 hover:bg-[#ebe5d8] transition-colors cursor-pointer"
-            >
-              <MessageSquare className="w-3.5 h-3.5 text-[#587b69]" />
-              <span>{copied ? 'Copied pho.t' : `Discord: ${PROFILE.discordHandle}`}</span>
-              {copied ? <Check className="w-3.5 h-3.5 text-[#587b69]" /> : <Copy className="w-3.5 h-3.5 text-[#67635a]" />}
-            </button>
+            <DiscordPresenceBadge presence={presence} compact />
 
             <a
               href={PROFILE.twitterUrl}
@@ -69,11 +51,6 @@ export const Footer: React.FC = () => {
             </a>
           </div>
         </motion.div>
-
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono-code text-[#67635a]">
-          <span>Phon ({PROFILE.githubUsername})</span>
-          <span>Simple, hand-drawn &amp; uncluttered.</span>
-        </div>
       </div>
     </footer>
   );
